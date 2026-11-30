@@ -2,30 +2,29 @@
 -- 不再重复装 airline/gitgutter/commentary/lsp。
 -- surround / 注释也已改用 LazyVim 官方方案（mini.surround / 原生 gc），见 lazy.lua。
 --
--- 输入法切换：一套代码同时兼容 Windows / macOS，由 lazy.nvim 按标准方式安装。
--- 配置层不做 OS 判断；后端选择全在插件内部：
---   has('win32')   -> Python + PostMessage(WM_INPUTLANGCHANGEREQUEST)
---   has('macunix') -> im-select + TISSelectInputSource
+-- 输入法切换：Windows / macOS 一套配置，后端选择全在插件内部。
+--   Windows -> Lua FFI 直接调 PostMessageW（进程内瞬发，免 Python）
+--   macOS   -> im-select + TISSelectInputSource
+-- 由 lazy.nvim 按标准方式安装；machine.lua 里的本机值透传给 setup。
+-- en/zh 注意：这里传的是「实际输入法标识」，不是别名——
+--   Windows 填 locale id（1033=US Keyboard / 2052=微软拼音），
+--   macOS 填 input source id（com.apple.keylayout.ABC / ...ITABC）。
+--   不传则用插件内置默认值（Windows 1033/2052，macOS ABC/ITABC）。
 local im_switch = {
-  "pyman666/vim-im-switch",
+  "pyman666/nvim-im-switch",
   lazy = false,
-  init = function()
-    -- 只透传 machine.lua 里的本机值；en/zh 的 OS 默认值由插件内部决定。
-    if vim.g.machine_python and vim.g.machine_python ~= "" then
-      vim.g.vim_im_switch_python = vim.g.machine_python
-    end
+  config = function()
+    local opts = {}
     if vim.g.machine_im_select and vim.g.machine_im_select ~= "" then
-      vim.g.vim_im_switch_im_select = vim.g.machine_im_select
+      opts.im_select = vim.g.machine_im_select
     end
     if vim.g.machine_im_en and vim.g.machine_im_en ~= "" then
-      vim.g.vim_im_switch_en = vim.g.machine_im_en
+      opts.en = vim.g.machine_im_en
     end
     if vim.g.machine_im_zh and vim.g.machine_im_zh ~= "" then
-      vim.g.vim_im_switch_zh = vim.g.machine_im_zh
+      opts.zh = vim.g.machine_im_zh
     end
-    vim.g.vim_im_switch_on_enter = 1
-    vim.g.vim_im_switch_on_leave = 1
-    vim.g.vim_im_switch_on_exit = 1
+    require("im-switch").setup(opts)
   end,
 }
 
