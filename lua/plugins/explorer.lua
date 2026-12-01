@@ -42,6 +42,11 @@ return {
         sources = {
           explorer = {
             hidden = true,  -- 默认显示隐藏文件（点开头），无需每次按 H
+            -- git_status 走 uv.spawn 异步加载，不阻塞打开；状态列稍后填上。
+            -- watch/diagnostics 也保留，功能不缺。
+            git_status = true,
+            watch = true,
+            diagnostics = true,
           },
         },
       },
