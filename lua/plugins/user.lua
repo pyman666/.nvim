@@ -46,4 +46,15 @@ return {
     event = "VeryLazy",
     desc = "书签（插件默认键）",
   },
+  {
+    -- 关掉 flash 对 f/F/t/T/;/, 的增强，恢复原生 df/t 语义。
+    -- 否则 `fv` 后按 `df` 会被 flash 当成“重复 f 跳到下一个 v”，
+    -- 直接把 df- 想删的字符删过头。
+    "folke/flash.nvim",
+    opts = {
+      modes = {
+        char = { enabled = false },
+      },
+    },
+  },
 }
