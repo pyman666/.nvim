@@ -36,7 +36,7 @@ nvim
 
 ## 输入法切换
 
-插件：[pyman666/vim-im-switch](https://github.com/pyman666/vim-im-switch)，**两个平台共用同一份代码**：
+插件：[pyman666/im-switch.nvim](https://github.com/pyman666/im-switch.nvim)，**两个平台共用同一份代码**：
 
 - Windows：`Python + PostMessageW(WM_INPUTLANGCHANGEREQUEST)`，异步切输入法
 - macOS：`im-select`（`TISSelectInputSource`），异步切输入源

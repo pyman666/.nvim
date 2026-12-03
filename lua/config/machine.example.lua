@@ -21,7 +21,7 @@ local is_win = vim.fn.has("win32") == 1
 local is_mac = vim.fn.has("macunix") == 1
 
 if is_win then
-  -- 输入法切换已改用 nvim-im-switch.nvim（Lua FFI 免 Python），无需 Python 路径。
+  -- 输入法切换已改用 im-switch.nvim（Lua FFI 免 Python），无需 Python 路径。
   -- winget 安装根目录，options.lua 从这里探测 gcc/fd/rg；留空则跳过探测
   vim.g.machine_winget_packages = "~/AppData/Local/Microsoft/WinGet/Packages"
   -- Windows 输入法标识（传实际 locale id，不是别名）：

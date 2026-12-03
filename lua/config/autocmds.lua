@@ -1,5 +1,5 @@
 -- 原 ~/.vimrc 里的 LSP autocmd 由 LazyVim 原生 LSP + pyright extra 取代。
--- 输入法切换由 nvim-im-switch.nvim 插件自己按 OS 注册 autocmd：
+-- 输入法切换由 im-switch.nvim 插件自己按 OS 注册 autocmd：
 --   Windows → InsertLeave/Enter/Exit 走 Lua FFI 直接调 PostMessage（进程内瞬发，免 Python）
 --   macOS   → 同样三个 autocmd 异步调 im-select (TIS API)，直接切输入源
 -- 两个平台都不模拟按键、不切 IME 内部模式（那条路慢且不稳，见 README）。
