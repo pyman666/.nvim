@@ -1,20 +1,26 @@
--- 桩文件：为 agent-buffer.nvim 集成测试临时接入（AGENTS.md 约定，测试完成后可移除）。
--- 本地加载本仓库插件，提供多 Agent profile 与 <leader>a 快捷键。
+-- agent-buffer.nvim：原生 Terminal Buffer 跑 CLI Agent（多 Agent profile + <leader>a 快捷键）。
+-- 正式安装（GitHub pyman666/agent-buffer.nvim），不走本地 dir 桩文件；
+-- 本地开发 repo 在 ~/Documents/Scripts/agent-buffer.nvim（与插件本身两回事）。
 return {
   {
-    dir = "C:/Users/hen5szh/Documents/Scripts/agent-buffer.nvim",
-    name = "agent-buffer",
+    "pyman666/agent-buffer.nvim",
     lazy = false,
     config = function()
+      -- Windows：npm CLI 的 sh 包装脚本不能直接 jobstart（E903），用 .cmd 变体；
+      -- macOS/Linux 用原命令名。（插件内置 profile 也做了同样适配，这里覆盖是为带上会话恢复 flag。）
+      local is_win = vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1
+      local function exe(name)
+        return is_win and (name .. ".cmd") or name
+      end
+
       require("agent-buffer").setup({
         profiles = {
-          -- Windows：npm CLI 的 sh 脚本不能直接 jobstart（E903），用 .cmd 变体
-          -- 恢复会话是各 Agent 自身参数，插件不解释：
+          -- 会话恢复是各 Agent 自身参数，插件不解释：
           --   pi/claude/opencode 用 -c；codex 用 resume --last（子命令，不是 flag）
-          pi      = { cmd = { "pi.cmd", "-c" } },
-          claude  = { cmd = { "claude.cmd", "-c" } },
-          opencode = { cmd = { "opencode.cmd", "-c" } },
-          codex   = { cmd = { "codex.cmd", "resume", "--last" } },
+          pi       = { cmd = { exe("pi"), "-c" } },
+          claude   = { cmd = { exe("claude"), "-c" } },
+          opencode = { cmd = { exe("opencode"), "-c" } },
+          codex    = { cmd = { exe("codex"), "resume", "--last" } },
         },
         default_profile = "pi",
         auto_insert = true,      -- 打开即进入 Terminal Mode，光标落在 Agent 输入框
