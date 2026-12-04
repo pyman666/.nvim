@@ -41,7 +41,8 @@ return {
       picker = {
         sources = {
           explorer = {
-            hidden = true,  -- 默认显示隐藏文件（点开头），无需每次按 H
+            hidden = true,   -- 默认显示隐藏文件（点开头），无需每次按 H
+            ignored = true,  -- 默认显示 gitignore 文件，避免 git 异步结果回来后"文件消失"的跳变；按 I 手动切换
             -- git_status 走 uv.spawn 异步加载，不阻塞打开；状态列稍后填上。
             -- watch/diagnostics 也保留，功能不缺。
             git_status = true,
