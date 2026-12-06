@@ -6,22 +6,12 @@ return {
     "pyman666/agent-buffer.nvim",
     lazy = false,
     config = function()
-      -- Windows：npm CLI 的 sh 包装脚本不能直接 jobstart（E903），用 .cmd 变体；
-      -- macOS/Linux 用原命令名。（插件内置 profile 也做了同样适配，这里覆盖是为带上会话恢复 flag。）
-      local is_win = vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1
-      local function exe(name)
-        return is_win and (name .. ".cmd") or name
-      end
-
+      -- 不覆盖 profiles：用插件内置 profile（默认开新会话，不带会话恢复 flag）。
+      -- 之前为了「恢复上次会话」给 pi/claude/opencode 加了 -c、codex 加了 resume --last，
+      -- 但恢复 flag 在「该目录从没跑过此 Agent」时会直接报 "no conversation found to
+      -- continue" 并以非零码退出，只剩一个空 buffer（bug 根因）。要恢复历史会话，
+      -- 在 Agent 内手动 /resume 即可，插件不解释 Agent 的会话参数。
       require("agent-buffer").setup({
-        profiles = {
-          -- 会话恢复是各 Agent 自身参数，插件不解释：
-          --   pi/claude/opencode 用 -c；codex 用 resume --last（子命令，不是 flag）
-          pi       = { cmd = { exe("pi"), "-c" } },
-          claude   = { cmd = { exe("claude"), "-c" } },
-          opencode = { cmd = { exe("opencode"), "-c" } },
-          codex    = { cmd = { exe("codex"), "resume", "--last" } },
-        },
         default_profile = "pi",
         auto_insert = true,      -- 打开即进入 Terminal Mode，光标落在 Agent 输入框
         close_on_exit = true,    -- Agent 正常退出（如 /q）后关闭 Buffer 与窗口
