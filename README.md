@@ -1,6 +1,6 @@
 # oh-my-Neovim
 
-从 `~/.vimrc` 迁移过来的 LazyVim 配置。**同一份配置同时适配 Windows 和 macOS**；输入法切换等平台差异由插件内部按 OS 分支处理，配置层不按平台分叉。
+从 [.vimrc](https://github.com/pyman666/.config/blob/main/vim/.vimrc) 迁移过来的 LazyVim 配置。**同一份配置同时适配 Windows 和 macOS**；输入法切换等平台差异由插件内部按 OS 分支处理，配置层不按平台分叉。
 
 ## 环境
 
