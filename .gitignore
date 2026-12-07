@@ -3,3 +3,7 @@ lua/config/machine.lua
 
 # macOS Finder 生成的垃圾文件
 .DS_Store
+
+# 本机专属的 agent 指引：只留本机，不进 git
+AGENTS.md
+CLAUDE.md
