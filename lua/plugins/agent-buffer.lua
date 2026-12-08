@@ -17,12 +17,13 @@ return {
         close_on_exit = true,    -- Agent 正常退出（如 /q）后关闭 Buffer 与窗口
       })
 
-      -- <leader>a 前缀：动作(v/s/t/f) + agent(p/c/o/x)，三键，无裸 2 键所以无 timeout 延迟。
+      -- <leader>a 前缀：动作(v/s/t/f) + agent(p/c/o/x/g)，三键，无裸 2 键所以无 timeout 延迟。
       local agents = {
         p = { profile = "pi",       name = "pi" },
         c = { profile = "claude",   name = "claude" },
         o = { profile = "opencode", name = "opencode" },
         x = { profile = "codex",    name = "codex" },
+        g = { profile = "copilot",  name = "copilot" },
       }
 
       -- :tab 开新 tab 不会带上 snacks explorer（tab-scoped 悬浮窗）。
