@@ -42,17 +42,15 @@ return {
         sources = {
           explorer = {
             hidden = true,   -- 默认显示隐藏文件（点开头），无需每次按 H
-            ignored = true,  -- 默认显示 gitignore 文件，无需每次按 I；按 I 可临时收起
-            -- git_status = false（默认就是 false，这里显式关掉并说明原因）：
-            --   开 git_status 会用 `--ignored=matching` 遍历所有 gitignore 目录，
-            --   与上面的 ignored=true 叠加后 git 变得很重，启动头几秒会挤占主循环，
-            --   表现为 hj 移光标都卡一两秒。关掉后既不卡、也没有"文件消失"的跳变
-            --   （git 不跑，节点不会被标记 ignored 再被收走）。树里会没有 git 状态标记，
-            --   分支/diff 由 lualine 状态栏承担。
-            -- diagnostics = false：explorer 挂 LSP 诊断，头几秒 LSP attach 时跟着刷，也加重卡顿。
-            -- watch 保留：文件监控开销小，不影响。
-            git_status = false,
+            -- ignored = false（默认值，显式写出）：不默认显示 gitignore 文件。
+            --   开 ignored=true 会把所有 gitignore 文件渲染进树，项数变多、重绘变重，
+            --   与 git_status 叠加后启动头几秒会挤占主循环，表现为 hj 移光标都卡一两秒。
+            --   退回 false 换取流畅 + git 状态标记；代价是 gitignore 文件默认隐藏，按 I 临时显示。
+            ignored = false,
+            -- git_status = true：树里显示 git 状态标记（M/A/U/!!）。走 uv.spawn 异步，不阻塞打开。
+            git_status = true,
             watch = true,
+            -- diagnostics = false：explorer 挂 LSP 诊断，头几秒 LSP attach 时跟着刷会加重卡顿，关掉。
             diagnostics = false,
           },
         },
