@@ -42,12 +42,7 @@ return {
         sources = {
           explorer = {
             hidden = true,   -- 默认显示隐藏文件（点开头），无需每次按 H
-            -- ignored = false（默认值，显式写出）：不默认显示 gitignore 文件。
-            --   开 ignored=true 会把所有 gitignore 文件渲染进树，项数变多、重绘变重，
-            --   与 git_status 叠加后启动头几秒会挤占主循环，表现为 hj 移光标都卡一两秒。
-            --   退回 false 换取流畅 + git 状态标记；代价是 gitignore 文件默认隐藏，按 I 临时显示。
-            ignored = false,
-            -- git_status = true：树里显示 git 状态标记（M/A/U/!!）。走 uv.spawn 异步，不阻塞打开。
+            ignored = true,  -- 默认显示 gitignore 文件，无需每次按 I；按 I 可临时收起
             git_status = true,
             watch = true,
             -- diagnostics = false：explorer 挂 LSP 诊断，头几秒 LSP attach 时跟着刷会加重卡顿，关掉。
