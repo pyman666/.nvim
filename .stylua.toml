@@ -1,0 +1,5 @@
+# StyLua 配置：保存 Lua 时用它格式化。
+# 不配这个文件时 stylua 默认用 tab 缩进，会把整个仓库的 2 空格风格改成 tab，
+# 所以这里显式指定 2 空格，保持和仓库其他 lua 文件一致。
+indent_type = "Spaces"
+indent_width = 2
