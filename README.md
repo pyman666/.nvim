@@ -1,29 +1,32 @@
 # oh-my-Neovim
 
-从 [.vimrc](https://github.com/pyman666/.config/blob/main/vim/.vimrc) 迁移过来的 LazyVim 配置。**同一份配置同时适配 Windows 和 macOS**；输入法切换等平台差异由插件内部按 OS 分支处理，配置层不按平台分叉。
+从 [.vimrc](https://github.com/pyman666/.config/blob/main/vim/.vimrc) 迁移过来的 LazyVim 配置。
 
 ## 环境
 
-- Neovim 0.12+（当前安装在 `~/.local/bin/nvim`）
-- LazyVim + lazy.nvim（首次启动自动 bootstrap）
-- 配色：everforest
-- 缩进：`tabstop=4`，数字统一十进制，开启相对行号
+- Neovim 0.12+
+- LazyVim + lazy.nvim
 
-## 安装
+## 自写插件
+
+- 中文输入法自动切换：[pyman666/im-switch.nvim](https://github.com/pyman666/im-switch.nvim)
+- CLI Agent 插件：[pyman666/agent-buffer.nvim](https://github.com/pyman666/agent-buffer.nvim)
+
+## 迁移
 
 ```sh
-git clone https://github.com/pyman666/oh-my-Neovim.git ~/.config/nvim
+git clone https://github.com/pyman666/.nvim.git ~/.config/nvim
 nvim
 ```
 
 首次启动会：
 
 1. 从 `lua/config/machine.example.lua` 生成 `lua/config/machine.lua`（不进 git）
-2. 安装 lazy.nvim / LazyVim 及插件（需要能访问 GitHub）
+2. 安装 lazy.nvim / LazyVim 及插件
 
 ## 本机配置：`machine.lua`
 
-`lua/config/machine.example.lua` 是模板，`machine.lua` 是本机值，已加入 `.gitignore`。换机器后改 `machine.lua` 即可；删掉它重启会从模板重新生成。
+`lua/config/machine.example.lua` 是模板，`machine.lua` 是本机值`。换机器后改 `machine.lua` 即可；删掉它重启会从模板重新生成。
 
 模板里按 OS 分支提供本机值：
 
@@ -33,32 +36,6 @@ nvim
 | macOS | 不用 | 不用 | `im-select` 路径 + ABC / 简体拼音 ID |
 
 这些只是"值"，不分叉插件来源；插件代码本身是一套，运行时自己选后端。
-
-## 输入法切换
-
-插件：[pyman666/im-switch.nvim](https://github.com/pyman666/im-switch.nvim)，**两个平台共用同一份代码**：
-
-- Windows：`Python + PostMessageW(WM_INPUTLANGCHANGEREQUEST)`，异步切输入法
-- macOS：`im-select`（`TISSelectInputSource`），异步切输入源
-- 都不模拟按键、不切 IME 内部模式
-
-行为：
-
-- 进插入模式 → 中文
-- 离开插入模式 / 按 `Esc` → 英文
-- 退出 Neovim → 恢复中文
-- `:IMSwitch en|zh|get` 可手动切换 / 查询
-
-macOS 需要先装 `im-select`：
-
-```sh
-brew tap daipeihust/tap && brew install im-select
-# 或手动下载二进制到 ~/.local/bin/im-select && chmod +x
-```
-
-## 外部工具
-
-- `stylua` / `shfmt` / `tree-sitter` 等手动装在 `~/.local/bin`。
 
 ## 从原 vimrc 迁移的功能
 
