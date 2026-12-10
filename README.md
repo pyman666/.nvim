@@ -45,7 +45,3 @@ LazyVim 已自带的（lualine / gitsigns / ts-comments / nvim-lspconfig 等）�
 - 关闭拼写检查（中文文档不再满屏红波浪线）
 - 打开真实文件自动 `cd` 到 git 仓库根目录
 
-## 贡献者
-
-- [linina92](https://github.com/linina92)
-
