@@ -47,19 +47,3 @@ LazyVim 已自带的（lualine / gitsigns / ts-comments / nvim-lspconfig 等）�
 - 关闭拼写检查（中文文档不再满屏红波浪线）
 - 打开真实文件自动 `cd` 到 git 仓库根目录
 
-## 目录
-
-```text
-~/.config/nvim/
-├── init.lua                    # 入口：生成并加载 machine.lua
-└── lua/
-    ├── config/
-    │   ├── lazy.lua            # lazy.nvim / LazyVim bootstrap
-    │   ├── machine.example.lua # 本机配置模板（进 git）
-    │   ├── machine.lua         # 本机值（不进 git）
-    │   ├── options.lua         # 原 vimrc 选项 + winget PATH 探测
-    │   ├── keymaps.lua         # 原 vimrc 键位
-    │   └── autocmds.lua        # 关拼写、自动 cd 到 git root
-    └── plugins/
-        └── user.lua            # 迁移的插件 + 输入法插件（统一来源）
-```
