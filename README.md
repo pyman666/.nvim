@@ -1,5 +1,15 @@
 # oh-my-Neovim
 
+<div align="center">
+  <img src="https://pbs.twimg.com/media/HZJDTrgbAAAR4D_?format=png&name=large" alt="oh-my-Neovim 预览" width="800" />
+</div>
+
+<div align="center">
+  <img src="https://img.shields.io/badge/Neovim-0.12%2B-57A143?logo=neovim&logoColor=white" alt="Neovim" />
+  <img src="https://img.shields.io/badge/LazyVim-%E2%9C%93-2C7BE5?logo=lua&logoColor=white" alt="LazyVim" />
+  <img src="https://img.shields.io/badge/Lua-5.1-2C7BE5?logo=lua&logoColor=white" alt="Lua" />
+</div>
+
 Vim 相应配置：[.vimrc](https://github.com/pyman666/.config/blob/main/vim/.vimrc)
 
 ## 环境
@@ -34,4 +44,8 @@ LazyVim 已自带的（lualine / gitsigns / ts-comments / nvim-lspconfig 等）�
 - 原 `<leader>tr`（NERDTree）改为 LazyVim 文件树 `<leader>fe`
 - 关闭拼写检查（中文文档不再满屏红波浪线）
 - 打开真实文件自动 `cd` 到 git 仓库根目录
+
+## 贡献者
+
+- [linina92](https://github.com/linina92)
 
