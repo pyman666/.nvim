@@ -1,6 +1,6 @@
 # oh-my-Neovim
 
-从 [.vimrc](https://github.com/pyman666/.config/blob/main/vim/.vimrc) 迁移过来的 LazyVim 配置。
+个人 Vim 相应配置可查看：[.vimrc](https://github.com/pyman666/.config/blob/main/vim/.vimrc)。
 
 ## 环境
 
@@ -11,18 +11,6 @@
 
 - 中文输入法自动切换：[pyman666/im-switch.nvim](https://github.com/pyman666/im-switch.nvim)
 - CLI Agent 插件：[pyman666/agent-buffer.nvim](https://github.com/pyman666/agent-buffer.nvim)
-
-## 迁移
-
-```sh
-git clone https://github.com/pyman666/.nvim.git ~/.config/nvim
-nvim
-```
-
-首次启动会：
-
-1. 从 `lua/config/machine.example.lua` 生成 `lua/config/machine.lua`（不进 git）
-2. 安装 lazy.nvim / LazyVim 及插件
 
 ## 本机配置：`machine.lua`
 
