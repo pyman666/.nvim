@@ -56,6 +56,8 @@ opt.softtabstop = 4
 opt.shiftwidth = 4
 opt.smarttab = true
 
+vim.g.autoformat = false            -- 关闭保存时自动格式化（conform.nvim）。想格式化手动按 <leader>lf
+
 opt.fileformat = "unix"             -- 默认 LF 换行
 opt.infercase = true
 opt.wildignorecase = true
