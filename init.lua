@@ -9,7 +9,7 @@ local example_path = config_dir .. "/machine.example.lua"
 if vim.fn.filereadable(machine_path) == 0 and vim.fn.filereadable(example_path) == 1 then
   vim.fn.writefile(vim.fn.readfile(example_path), machine_path)
 end
-pcall(require, "config.machine") -- 按 OS 提供本机路径/输入法 ID（Windows: Python/winget；macOS: im-select）
+pcall(require, "config.machine") -- 按 OS 提供本机路径/输入法 ID（Windows: Python/winget；macOS: 输入源 ID）
 
 -- 2) LazyVim 会自动加载 lua/config/{options,keymaps,autocmds}.lua 和 lua/plugins/*.lua。
 require("config.lazy")

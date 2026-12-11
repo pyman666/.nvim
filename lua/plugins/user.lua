@@ -4,7 +4,7 @@
 --
 -- 输入法切换：Windows / macOS 一套配置，后端选择全在插件内部。
 --   Windows -> Lua FFI 直接调 PostMessageW（进程内瞬发，免 Python）
---   macOS   -> im-select + TISSelectInputSource
+--   macOS   -> Lua FFI 直接调 TISSelectInputSource（进程内瞬发，免 im-select）
 -- 由 lazy.nvim 按标准方式安装；machine.lua 里的本机值透传给 setup。
 -- en/zh 注意：这里传的是「实际输入法标识」，不是别名——
 --   Windows 填 locale id（1033=US Keyboard / 2052=微软拼音），
@@ -15,9 +15,6 @@ local im_switch = {
   lazy = false,
   config = function()
     local opts = {}
-    if vim.g.machine_im_select and vim.g.machine_im_select ~= "" then
-      opts.im_select = vim.g.machine_im_select
-    end
     if vim.g.machine_im_en and vim.g.machine_im_en ~= "" then
       opts.en = vim.g.machine_im_en
     end

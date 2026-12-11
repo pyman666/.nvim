@@ -8,7 +8,7 @@
 -- 参考 theniceboy/nvim 的 _machine_specific.vim 做法：
 -- 模板公开、实际值留本机，避免把个人路径写进主配置。
 -- 按 OS 分支：Windows 用 winget（Python 已不需要，输入法改用 Lua FFI）；
--- macOS 用 im-select；其他平台暂时不启用输入法切换。
+-- macOS 用内置 FFI（TISSelectInputSource）；其他平台暂时不启用输入法切换。
 -- ============================================================
 
 -- 内置终端 shell：留空则沿用系统默认 shell（Windows cmd.exe / macOS zsh）。
@@ -35,8 +35,8 @@ elseif is_mac then
   vim.g.machine_winget_packages = ""
   -- 和 Windows 同一个思路：直接切「输入源」而不是模拟切换键切「模式」。
   -- 系统有两个启用的输入源：ABC（英文）/ 简体拼音（中文）。
-  -- 用 `im-select`（无参数）可查看当前 ID；切换：im-select <id>。
-  vim.g.machine_im_select = "~/.local/bin/im-select"
+  -- 1.1.0 起插件内置 FFI 调 TISSelectInputSource，不再需要 im-select，
+  -- 所以这里只保留输入源 ID（用 `:IMSwitch get` 可查当前 ID）。
   vim.g.machine_im_en = "com.apple.keylayout.ABC"
   vim.g.machine_im_zh = "com.apple.inputmethod.SCIM.ITABC"
 
