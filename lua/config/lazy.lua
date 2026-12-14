@@ -17,8 +17,8 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   spec = {
-    -- LazyVim 核心；沿用 everforest 配色
-    { "LazyVim/LazyVim", import = "lazyvim.plugins", opts = { colorscheme = "everforest" } },
+    -- LazyVim 核心；配色走 loong（loong.nvim 加载失败时回落 habamax）
+    { "LazyVim/LazyVim", import = "lazyvim.plugins", opts = { colorscheme = "loong" } },
     -- 从 ~/.vimrc 迁移过来的功能：文件树（替代 NERDTree）、Python LSP（pyright）
     { import = "lazyvim.plugins.extras.editor.snacks_explorer" },
     { import = "lazyvim.plugins.extras.lang.python" },
@@ -33,7 +33,7 @@ require("lazy").setup({
     lazy = false,
     version = false,
   },
-  install = { colorscheme = { "everforest", "habamax" } },
+  install = { colorscheme = { "loong", "habamax" } },
   checker = { enabled = true, notify = false },
   performance = {
     rtp = {

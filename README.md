@@ -1,7 +1,9 @@
 # oh-my-Neovim
 
 <div align="center">
-  <img src="https://pbs.twimg.com/media/HZJDTrgbAAAR4D_?format=png&name=large" alt="oh-my-Neovim 预览" width="800" />
+  <img src="https://pbs.twimg.com/media/HZewQZGbwAAH-x_?format=png&name=large" alt="loong 效果图（一）" width="800" />
+  <br /><br />
+  <img src="https://pbs.twimg.com/media/HZewRWTbAAAf9Oh?format=jpg&name=large" alt="loong 效果图（二）" width="800" />
 </div>
 
 <div align="center">
@@ -21,6 +23,7 @@ Vim 相应配置：[.vimrc](https://github.com/pyman666/.config/blob/main/vim/.v
 
 - 中文输入法自动切换：[pyman666/im-switch.nvim](https://github.com/pyman666/im-switch.nvim)
 - CLI Agent 插件：[pyman666/agent-buffer.nvim](https://github.com/pyman666/agent-buffer.nvim)
+- 国风主题插件：[pyman666/loong.nvim](https://github.com/pyman666/loong.nvim)
 
 ## 本机配置：`machine.lua`
 
