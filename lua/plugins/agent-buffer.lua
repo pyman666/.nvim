@@ -4,6 +4,7 @@
 return {
   {
     "pyman666/agent-buffer.nvim",
+    -- dir = "~/Documents/Scripts/my-vim/agent-buffer.nvim",  -- 桩文件，本地开发调试时取消注释
     lazy = false,
     config = function()
       -- 不覆盖 profiles：用插件内置 profile（默认开新会话，不带会话恢复 flag）。

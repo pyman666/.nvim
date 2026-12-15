@@ -12,6 +12,7 @@
 --   不传则用插件内置默认值（Windows 1033/2052，macOS ABC/ITABC）。
 local im_switch = {
   "pyman666/im-switch.nvim",
+  -- dir = "~/Documents/Scripts/my-vim/im-switch.nvim",  -- 桩文件，本地开发调试时取消注释
   lazy = false,
   config = function()
     local opts = {}
