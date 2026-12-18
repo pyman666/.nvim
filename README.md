@@ -7,7 +7,7 @@
 </div>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Neovim-0.12%2B-57A143?logo=neovim&logoColor=white" alt="Neovim" />
+  <img src="https://img.shields.io/badge/Neovim-0.13%2B-57A143?logo=neovim&logoColor=white" alt="Neovim" />
   <img src="https://img.shields.io/badge/LazyVim-%E2%9C%93-2C7BE5?logo=lua&logoColor=white" alt="LazyVim" />
   <img src="https://img.shields.io/badge/Lua-5.1-2C7BE5?logo=lua&logoColor=white" alt="Lua" />
 </div>
@@ -16,7 +16,7 @@ Vim 相应配置：[.vimrc](https://github.com/pyman666/.config/blob/main/vim/.v
 
 ## 环境
 
-- Neovim 0.12+
+- Neovim 0.13+
 - LazyVim + lazy.nvim
 
 ## 自写插件

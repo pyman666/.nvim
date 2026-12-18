@@ -1,7 +1,7 @@
 {
   "LazyVim": { "branch": "main", "commit": "855de2264b7522ee0946c75127acc2ddca674e1b" },
   "SchemaStore.nvim": { "branch": "main", "commit": "0cb3bd8fb50772b568e1bb175e893ebf77571876" },
-  "agent-buffer.nvim": { "branch": "main", "commit": "51ebeaa43f78dd4c663ce26dd81b4aca54948897" },
+  "agent-buffer.nvim": { "branch": "main", "commit": "ad2bae8bf4bb3761a09424e216601c42a989756e" },
   "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
   "bufferline.nvim": { "branch": "main", "commit": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3" },
   "catppuccin": { "branch": "main", "commit": "edefef779ab08ce1a4a404713e3012b0d202bd35" },
