@@ -1,9 +1,9 @@
 # oh-my-Neovim
 
 <div align="center">
-  <img src="https://pbs.twimg.com/media/HZewQZGbwAAH-x_?format=png&name=large" alt="loong 效果图（一）" width="800" />
+  <img src="https://github.com/user-attachments/assets/9aab0196-776d-4005-ae45-28e74f3d70ae" alt="loong 主题效果图" width="800" />
   <br /><br />
-  <img src="https://pbs.twimg.com/media/HZewRWTbAAAf9Oh?format=jpg&name=large" alt="loong 效果图（二）" width="800" />
+  <img src="https://github.com/user-attachments/assets/090abbce-0e4a-4c87-a3ca-0ba4f9717200" alt="agent-buffer 效果图" width="800" />
 </div>
 
 <div align="center">
