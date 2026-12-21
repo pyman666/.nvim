@@ -1,6 +1,6 @@
 -- Neovim 入口。
 --
--- 1) 本机专属配置：
+-- 1) 本机专属配置。
 --    首次启动时从 machine.example.lua 复制出 machine.lua（后者不进备份），
 --    之后只改 machine.lua 即可。删掉 machine.lua 可恢复出厂值。
 local config_dir = vim.fn.stdpath("config") .. "/lua/config"
