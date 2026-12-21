@@ -1,10 +1,8 @@
 -- agent-buffer.nvim：原生 Terminal Buffer 跑 CLI Agent（多 Agent profile + <leader>a 快捷键）。
--- 正式安装（GitHub pyman666/agent-buffer.nvim），不走本地 dir 桩文件；
--- 本地开发 repo 在 ~/Documents/Scripts/agent-buffer.nvim（与插件本身两回事）。
 return {
   {
     "pyman666/agent-buffer.nvim",
-    -- dir = "~/Documents/Scripts/my-vim/agent-buffer.nvim",  -- 桩文件，本地开发调试时取消注释
+    dir = "~/Documents/Scripts/my-vim/agent-buffer.nvim",  -- 桩文件，本地开发调试时取消注释
     lazy = false,
     config = function()
       -- 不覆盖 profiles：用插件内置 profile（默认开新会话，不带会话恢复 flag）。
