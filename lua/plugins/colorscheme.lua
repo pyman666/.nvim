@@ -1,7 +1,7 @@
 return {
   {
     "pyman666/loong.nvim",
-    -- dir = "~/Documents/Scripts/my-vim/loong.nvim",  -- 桩文件，本地开发调试时取消注释
+    dir = "~/Documents/Scripts/my-vim/loong.nvim",  -- 桩文件，本地开发调试时取消注释
     priority = 1000,
     lazy = false,
     config = function()
@@ -21,15 +21,12 @@ return {
         vim.notify("loong: 已恢復預設", vim.log.levels.INFO)
       end
 
-      -- 边框是组合方案：盒线样式 + 框四角。选回框时若框被关过，顺手恢复闪现。
-      local function frame(border, corner)
-        cmd("border " .. border, "frame_corner " .. corner)
-        if require("loong").opts().pane_frame_mode == "off" then
-          cmd("pane_frame_mode flash")
-        end
-      end
-
       -- options 里的每一项：{ 键, 名称, :Loong 命令... }
+      -- 两件事互不联动，各占一组：
+      --   w 邊線 = pane 之间的分割线（loong 的 border，走 fillchars 盒线）
+      --   b 邊框 = 聚焦 pane 外那圈框的四角（frame_corner）
+      -- 浮窗边框（winborder）不占键位：常看的 which-key / :Lazy 都写死了自己的
+      -- border，不跟全局选项；需要时用 :Loong winborder <style>。
       local menu = {
         { "r", "重載配色", run = function() cmd("reload") end },
         { "R", "恢復預設", run = reset },
@@ -43,25 +40,23 @@ return {
           },
         },
         {
-          "b",
-          "邊框",
-          options = {
-            { "m", "回紋", function() frame("meander", "meander") end },
-            { "r", "圓角矩形", function() frame("none", "round") end },
-            { "s", "方角矩形", function() frame("none", "square") end },
-            { "n", "不開啟", function() cmd("border none", "pane_frame_mode off") end },
-          },
-        },
-        {
           "w",
           "邊線",
           options = {
-            { "n", "無", "winborder none" },
-            { "s", "單線", "winborder single" },
-            { "d", "雙線", "winborder double" },
-            { "r", "圓角", "winborder rounded" },
-            { "o", "實心", "winborder solid" },
-            { "h", "陰影", "winborder shadow" },
+            { "m", "回紋", "border meander" },
+            { "l", "格柵", "border lattice" },
+            { "i", "冰裂", "border ice" },
+            { "g", "留白", "border gap" },
+            { "n", "無", "border none" },
+          },
+        },
+        {
+          "b",
+          "邊框",
+          options = {
+            { "m", "回紋角", "frame_corner meander" },
+            { "r", "圓角", "frame_corner round" },
+            { "s", "方角", "frame_corner square" },
           },
         },
         {
