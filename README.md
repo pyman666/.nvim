@@ -21,9 +21,10 @@ Vim 相应配置：[.vimrc](https://github.com/pyman666/.config/blob/main/vim/.v
 
 ## 自写插件
 
-- 中文输入法自动切换：[pyman666/im-switch.nvim](https://github.com/pyman666/im-switch.nvim)
-- CLI Agent 插件：[pyman666/agent-buffer.nvim](https://github.com/pyman666/agent-buffer.nvim)
+- AI Agent 插件：[pyman666/agent-buffer.nvim](https://github.com/pyman666/agent-buffer.nvim)
 - 国风主题插件：[pyman666/loong.nvim](https://github.com/pyman666/loong.nvim)
+- 自制文字追逐游戏：[pyman666/word-prey.nvim](https://github.com/pyman666/word-prey.nvim)
+- 中文输入法自动切换：[pyman666/im-switch.nvim](https://github.com/pyman666/im-switch.nvim)
 
 ## 本机配置：`machine.lua`
 
