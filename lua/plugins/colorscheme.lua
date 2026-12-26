@@ -17,7 +17,7 @@ return {
 
       local function reset()
         require("loong.config").reset()
-        require("loong").load({ variant = "default" })
+        vim.cmd.colorscheme("loong")
         vim.notify("loong: 已恢復預設", vim.log.levels.INFO)
       end
 
@@ -31,6 +31,24 @@ return {
         { "r", "重載配色", run = function() cmd("reload") end },
         { "R", "恢復預設", run = reset },
         { "?", "當前配置", run = function() cmd("info") end },
+        {
+          "o",
+          "模式",
+          options = {
+            { "t", "整體", "mode theme" },
+            { "c", "純配色", "mode colorscheme" },
+            { "p", "純組件", "mode components" },
+          },
+        },
+        {
+          "c",
+          "組件",
+          options = {
+            { "s", "印章", "seal" },
+            { "c", "時辰", "clock" },
+            { "l", "盤龍", "logo" },
+          },
+        },
         {
           "a",
           "配色",
